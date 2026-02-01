@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyfonds"
+version = "0.1.0"
+description = "A Python implementation of The National Archives' CSV Schema Language validator"
+readme = "README.md"
+license = {text = "MPL 2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "regex>=2023.0.0",
+]
+authors = [
+    {name = "Kelcey Swain"}
+]
+keywords = ["csv", "schema", "validation", "tna", "national-archives"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Mozilla 2.0",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: General",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+pyfonds = "pyfonds.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/orgs/CO-DKIM/pyfonds"
+Documentation = "https://github.com/orgs/CO-DKIM/pyfonds#readme"
+Repository = "https://github.com/orgs/CO-DKIM/pyfonds.git"
+Issues = "https://github.com/orgs/CO-DKIM/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pyfonds*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["pyfonds"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]
