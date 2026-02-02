@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A Python implementation of The National Archives' CSV Schema Language validator"
 readme = "README.md"
 license = {text = "MPL 2.0"}
-requires-python = ">=3.10"
+requires-python = ">=3.9"
 dependencies = [
     "regex>=2023.0.0",
 ]
